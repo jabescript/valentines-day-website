@@ -1,54 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Meta tags -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>For Nhaz</title>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
-    />
-    <style>
-      body {
-        background-color: black;
-        color: white;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        margin: 0;
-      }
-      .btn-pink {
-        background-color: #ff3366;
-        border-color: #ff3366;
-        color: white;
-      }
-      .btn-pink:hover {
-        color: white;
-        border-color: #ff3366;
-      }
-    </style>
-  </head>
-  <body>
-    <button id="enter-btn" class="btn btn-pink fw-bold">Warning: Button May Cause <br> Love Overload</button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7d6dd">
+  <meta name="description" content="A little Valentine's keepsake made with love for Nhaz.">
+  <title>For Nhaz</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff7ef'/%3E%3Cpath d='M32 52S12 40.5 12 25.5A11.5 11.5 0 0 1 32 17.5a11.5 11.5 0 0 1 20 8C52 40.5 32 52 32 52Z' fill='%23b3184b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page page--landing">
+  <a class="skip-link" href="#main">Skip to the invitation</a>
 
-    <script>
-      document.getElementById("enter-btn").addEventListener("click", function () {
-        window.location.href = "enter.html";
-      });
-    </script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-      integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-      crossorigin="anonymous"
-    ></script>
-  </body>
+  <div class="ambience" aria-hidden="true">
+    <span class="bokeh bokeh--1"></span>
+    <span class="bokeh bokeh--2"></span>
+    <span class="bokeh bokeh--3"></span>
+    <span class="bokeh bokeh--4"></span>
+    <span class="bokeh bokeh--5"></span>
+    <span class="petal petal--1"></span>
+    <span class="petal petal--2"></span>
+    <span class="petal petal--3"></span>
+    <span class="petal petal--4"></span>
+    <span class="petal petal--5"></span>
+    <span class="petal petal--6"></span>
+  </div>
+
+  <main class="landing" id="main">
+    <div class="landing__stage">
+      <div class="landing__aura" aria-hidden="true">
+        <svg class="landing__heart" viewBox="0 0 100 92" role="presentation" focusable="false">
+          <defs>
+            <radialGradient id="landing-heart-fill" cx="38%" cy="30%" r="78%">
+              <stop offset="0%" stop-color="#ffe9df" stop-opacity=".96"></stop>
+              <stop offset="38%" stop-color="#f29ab2" stop-opacity=".76"></stop>
+              <stop offset="74%" stop-color="#d4537b" stop-opacity=".5"></stop>
+              <stop offset="100%" stop-color="#b3184b" stop-opacity=".3"></stop>
+            </radialGradient>
+          </defs>
+          <path d="M50 88C20 64 4 44 4 27 4 12 15 2 29 2c10 0 17 6 21 14 4-8 11-14 21-14 14 0 25 10 25 25 0 17-16 37-46 61Z" fill="url(#landing-heart-fill)"></path>
+          <path d="M50 88C20 64 4 44 4 27 4 12 15 2 29 2c10 0 17 6 21 14 4-8 11-14 21-14 14 0 25 10 25 25 0 17-16 37-46 61Z" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".8"></path>
+        </svg>
+      </div>
+
+      <svg class="sparkle sparkle--one" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 0c.8 7.4 4.6 11.2 12 12-7.4.8-11.2 4.6-12 12-.8-7.4-4.6-11.2-12-12C7.4 11.2 11.2 7.4 12 0Z" fill="currentColor"></path>
+      </svg>
+      <svg class="sparkle sparkle--two" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 0c.8 7.4 4.6 11.2 12 12-7.4.8-11.2 4.6-12 12-.8-7.4-4.6-11.2-12-12C7.4 11.2 11.2 7.4 12 0Z" fill="currentColor"></path>
+      </svg>
+      <svg class="sparkle sparkle--three" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 0c.8 7.4 4.6 11.2 12 12-7.4.8-11.2 4.6-12 12-.8-7.4-4.6-11.2-12-12C7.4 11.2 11.2 7.4 12 0Z" fill="currentColor"></path>
+      </svg>
+
+      <section class="invitation" aria-labelledby="landing-title">
+        <p class="eyebrow invitation__eyebrow">A little something for you</p>
+
+        <h1 class="landing__title" id="landing-title">
+          <span class="landing__title-for">For</span>
+          <span class="landing__title-name-wrap">
+            <em class="landing__title-name">Nhaz</em>
+            <svg class="landing__swash" viewBox="0 0 240 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path d="M4 12.5C48 3.5 94 3 133 9.5c31 5 65 5 103-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </span>
+        </h1>
+
+        <div class="ornament invitation__ornament" aria-hidden="true">
+          <span class="ornament__line"></span>
+          <svg class="ornament__heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 20.3S4.6 15.8 4.6 10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.4 2.9c0 5.6-7.4 10.1-7.4 10.1Z"></path>
+          </svg>
+          <span class="ornament__line"></span>
+        </div>
+
+        <p class="invitation__note">A small keepsake, folded with more love than paper could hold.</p>
+
+        <a class="button button--primary landing__cta" href="enter.html">
+          <span>Warning: Button May Cause Love Overload</span>
+          <svg class="icon button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"></path>
+            <path d="M9 7h8v8"></path>
+          </svg>
+        </a>
+
+        <p class="invitation__whisper">Open gently — it was made just for you.</p>
+      </section>
+    </div>
+
+    <footer class="landing__footer">
+      <p>Made with love for Nhaz <span class="heart-mark">♥</span></p>
+    </footer>
+  </main>
+</body>
 </html>

@@ -1,190 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <!-- Meta tags -->
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Happy Valentine's Day, Nhaz!</title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7d6dd">
+  <meta name="description" content="A Valentine's Day keepsake for Nhaz: a song, seven favorite memories, and a little question.">
+  <title>Happy Valentine's Day, Nhaz!</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23fff7ef'/%3E%3Cpath d='M32 52S12 40.5 12 25.5A11.5 11.5 0 0 1 32 17.5a11.5 11.5 0 0 1 20 8C52 40.5 32 52 32 52Z' fill='%23b3184b'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="page page--keepsake">
+  <a class="skip-link" href="#main">Skip to the keepsake</a>
 
-    <!-- Bootstrap CSS -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="container gap-5 text-center">
-      <!-- Audio Player -->
-      <div class="row">
-        <div class="audio-player">
-          <div
-            class="album-image"
-            style="
-              background-image: url('https://i.scdn.co/image/ab67616d0000b2730b04da4f224b51ff86e0a481');
-            "
-          ></div>
-          <div class="audio-wrapper" id="player-container">
-            <audio
-              id="player"
-              autoplay
-              ontimeupdate="initProgressBar()"
-              volume="0.5"
-            >
-              <source
-                src="assets/WhenEmmaFallsInLove.mp3"
-                type="audio/mp3"
-              />
-            </audio>
+  <div class="ambience" aria-hidden="true">
+    <span class="bokeh bokeh--1"></span>
+    <span class="bokeh bokeh--2"></span>
+    <span class="bokeh bokeh--3"></span>
+    <span class="bokeh bokeh--4"></span>
+    <span class="bokeh bokeh--5"></span>
+    <span class="petal petal--1"></span>
+    <span class="petal petal--2"></span>
+    <span class="petal petal--3"></span>
+    <span class="petal petal--4"></span>
+    <span class="petal petal--5"></span>
+    <span class="petal petal--6"></span>
+  </div>
+
+  <header class="masthead">
+    <nav class="masthead__inner" aria-label="Keepsake navigation">
+      <a class="wordmark" href="index.html" aria-label="For Nhaz, back to the cover">
+        <svg class="wordmark__heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M12 20.6S3.9 15.7 3.9 9.8A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.1 3c0 5.9-8.1 10.8-8.1 10.8Z"></path>
+        </svg>
+        <span>For Nhaz</span>
+      </a>
+      <a class="masthead__back" href="index.html">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M19 12H5"></path>
+          <path d="m11 6-6 6 6 6"></path>
+        </svg>
+        <span>Back to the cover</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="keepsake" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow hero__eyebrow">
+        <span class="hero__eyebrow-line" aria-hidden="true"></span>
+        <span>Valentine's Day &middot; 14 February</span>
+        <span class="hero__eyebrow-line" aria-hidden="true"></span>
+      </p>
+      <h1 class="hero__title" id="page-title">
+        <span class="hero__title-line"><span class="hero__title-happy">Happy</span> <span class="hero__title-rest">Valentine's Day,</span></span>
+        <em class="hero__title-name">Nhaz!</em>
+      </h1>
+      <p class="hero__subtitle">I love you more than anything in the world!</p>
+    </section>
+
+    <section class="music-section" aria-label="Our song">
+      <article class="music-card glass-card" id="music-card">
+        <div class="music-card__art">
+          <img src="assets/WhenEmmaFallsInLove.jpg" alt="Album artwork for When Emma Falls In Love by Taylor Swift" width="640" height="640" loading="lazy" decoding="async">
+        </div>
+
+        <div class="music-card__meta">
+          <p class="eyebrow music-card__eyebrow">Our soundtrack</p>
+          <p class="music-card__track">Taylor Swift - When Emma Falls In Love</p>
+          <p class="music-card__hint">A song that sounds like you.</p>
+        </div>
+
+        <div class="player" role="group" aria-label="Audio controls for Taylor Swift - When Emma Falls In Love">
+          <button class="player__play" id="play-toggle" type="button" aria-label="Play Taylor Swift - When Emma Falls In Love">
+            <svg class="icon player__icon" data-icon="play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M8.6 5.6v12.8a.8.8 0 0 0 1.22.68l10.1-6.4a.8.8 0 0 0 0-1.36L9.82 4.92a.8.8 0 0 0-1.22.68Z"></path>
+            </svg>
+            <svg class="icon player__icon" data-icon="pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false" hidden>
+              <path d="M9 5.5v13"></path>
+              <path d="M15 5.5v13"></path>
+            </svg>
+            <span id="play-label">Play</span>
+          </button>
+
+          <div class="player__timeline">
+            <input class="player__seek" id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek through the song" aria-valuetext="0:00 of 0:00">
+            <div class="player__time" aria-hidden="true">
+              <span id="current-time">0:00</span>
+              <span id="total-time">0:00</span>
+            </div>
           </div>
-          <div class="player-controls">
-            <p class="fw-bold">Taylor Swift - When Emma Falls In Love</p>
-            <span id="seekObjContainer">
-              <progress id="seekObj" value="0" max="1"></progress>
+
+          <button class="player__mute" id="mute-toggle" type="button" aria-label="Mute">
+            <svg class="icon player__icon" data-icon="volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"></path>
+              <path d="M15.3 9.2a4 4 0 0 1 0 5.6"></path>
+              <path d="M17.9 6.7a7.5 7.5 0 0 1 0 10.6"></path>
+            </svg>
+            <svg class="icon player__icon" data-icon="muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden>
+              <path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5H4Z"></path>
+              <path d="m15.5 9.5 5 5"></path>
+              <path d="m20.5 9.5-5 5"></path>
+            </svg>
+            <span id="mute-label">Mute</span>
+          </button>
+        </div>
+
+        <p class="player__status" id="player-status" role="status" aria-live="polite"></p>
+        <audio id="audio" src="assets/WhenEmmaFallsInLove.mp3" preload="auto" autoplay></audio>
+      </article>
+    </section>
+
+    <section class="gallery" aria-labelledby="gallery-title">
+      <header class="section-head">
+        <p class="eyebrow">The keepsake wall</p>
+        <h2 class="section-head__title" id="gallery-title">Seven memories I keep reaching for</h2>
+        <p class="section-head__copy">Little pieces of us, pressed between these pages. Tap any photo to linger a little longer.</p>
+      </header>
+
+      <div class="memory-wall">
+        <figure class="memory" style="--tilt:-2.4deg; --shift:18px; --tape-tilt:-3deg;">
+          <button class="memory__open" type="button" data-caption="Memory 01" aria-label="Enlarge Memory 01">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-12.jpg" alt="A favorite memory with Nhaz, Memory 01" width="1224" height="1530" loading="lazy" decoding="async" style="object-position: 50% 32%;">
             </span>
-            <br />
-            <small class="start-time"></small> -
-            <small class="end-time"></small>
-            <br />
-            <div class="button-group">
-              <button id="play-btn" class="btn btn-primary btn-sm">Play</button>
-              <button id="mute-btn" class="btn btn-outline-secondary btn-sm">
-                Mute
-              </button>
-            </div>
-          </div>
+          </button>
+          <figcaption class="memory__caption">Memory 01</figcaption>
+        </figure>
+
+        <figure class="memory" style="--tilt:2deg; --shift:34px; --tape-tilt:2.5deg;">
+          <button class="memory__open" type="button" data-caption="Memory 02" aria-label="Enlarge Memory 02">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-3.jpg" alt="A favorite memory with Nhaz, Memory 02" width="1290" height="1612" loading="lazy" decoding="async" style="object-position: 50% 32%;">
+            </span>
+          </button>
+          <figcaption class="memory__caption">Memory 02</figcaption>
+        </figure>
+
+        <figure class="memory" style="--tilt:-1.6deg; --shift:2px; --tape-tilt:-2deg;">
+          <button class="memory__open" type="button" data-caption="Memory 03" aria-label="Enlarge Memory 03">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-13.JPG" alt="A favorite memory with Nhaz, Memory 03" width="1249" height="1561" loading="lazy" decoding="async" style="object-position: 50% 30%;">
+            </span>
+          </button>
+          <figcaption class="memory__caption">Memory 03</figcaption>
+        </figure>
+
+        <figure class="memory" style="--tilt:1.8deg; --shift:28px; --tape-tilt:3deg;">
+          <button class="memory__open" type="button" data-caption="Memory 04" aria-label="Enlarge Memory 04">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-14.JPG" alt="A favorite memory with Nhaz, Memory 04" width="1536" height="1920" loading="lazy" decoding="async" style="object-position: 50% 34%;">
+            </span>
+          </button>
+          <figcaption class="memory__caption">Memory 04</figcaption>
+        </figure>
+
+        <figure class="memory" style="--tilt:-2.1deg; --shift:8px; --tape-tilt:-2.5deg;">
+          <button class="memory__open" type="button" data-caption="Memory 05" aria-label="Enlarge Memory 05">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-1.JPG" alt="A favorite memory with Nhaz, Memory 05" width="2616" height="3270" loading="lazy" decoding="async" style="object-position: 50% 32%;">
+            </span>
+          </button>
+          <figcaption class="memory__caption">Memory 05</figcaption>
+        </figure>
+
+        <figure class="memory" style="--tilt:1.5deg; --shift:38px; --tape-tilt:2deg;">
+          <button class="memory__open" type="button" data-caption="Memory 06" aria-label="Enlarge Memory 06">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-11.jpg" alt="A favorite memory with Nhaz, Memory 06" width="3024" height="3780" loading="lazy" decoding="async" style="object-position: 50% 32%;">
+            </span>
+          </button>
+          <figcaption class="memory__caption">Memory 06</figcaption>
+        </figure>
+
+        <figure class="memory" style="--tilt:-1.4deg; --shift:12px; --tape-tilt:-2deg;">
+          <button class="memory__open" type="button" data-caption="Memory 07" aria-label="Enlarge Memory 07">
+            <span class="memory__tape" aria-hidden="true"></span>
+            <span class="memory__photo">
+              <img src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-10.JPG" alt="A favorite memory with Nhaz, Memory 07" width="1351" height="1689" loading="lazy" decoding="async" style="object-position: 50% 34%;">
+            </span>
+          </button>
+          <figcaption class="memory__caption">Memory 07</figcaption>
+        </figure>
+      </div>
+
+      <p class="memory-wall__note">
+        <span class="memory-wall__note-line" aria-hidden="true"></span>
+        <span>and a thousand more to come</span>
+        <span class="memory-wall__note-line" aria-hidden="true"></span>
+      </p>
+    </section>
+
+    <section class="ask-section" aria-labelledby="invite-heading">
+      <div class="ask-card glass-card">
+        <div class="ask-card__seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+            <path d="M12 20.6S3.9 15.7 3.9 9.8A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.1 3c0 5.9-8.1 10.8-8.1 10.8Z"></path>
+          </svg>
         </div>
-      </div>
-
-      <!-- Main Content -->
-      <div class="row">
-        <h1 class="display-5 fw-bold">Happy Valentine's Day, Nhaz!</h1>
-        <p class="fs-5">I love you more than anything in the world!</p>
-      </div>
-
-      <div class="row">
-        <!-- Image Gallery -->
-        <div class="gallery mt-5 mb-5">
-          <img src="assets/IMG-12.jpg" alt="Memory 1" />
-          <img src="assets/IMG-3.jpg" alt="Memory 2" />
-          <img src="assets/IMG-13.JPG" alt="Memory 3" />
-          <img src="assets/IMG-14.JPG" alt="Memory 4" />
-          <img src="assets/IMG-1.JPG" alt="Memory 5" />
-          <img src="assets/IMG-11.jpg" alt="Memory 6" />
-          <img src="assets/IMG-10.JPG" alt="Memory 7" />
-        </div>
-      </div>
-
-      <div class="row">
-        <!-- Button trigger modal -->
-        <button
-          type="button"
-          class="btn btn-pink btn-click-me fw-bold"
-          data-bs-toggle="modal"
-          data-bs-target="#valentineModal"
-        >
-          Press Button For <br />
-          Je's Secret Recipe for Happiness
+        <p class="eyebrow">A little question</p>
+        <h2 class="ask-card__title" id="invite-heading">There's something I want to ask you.</h2>
+        <p class="ask-card__copy">It comes with a secret recipe, a special place, and a date I've already circled on my calendar.</p>
+        <button class="button button--primary ask-card__cta" id="open-invite" type="button">
+          <span>Press Button For Je's Secret Recipe for Happiness</span>
+          <svg class="icon button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M7 17 17 7"></path>
+            <path d="M9 7h8v8"></path>
+          </svg>
         </button>
+      </div>
+    </section>
+  </main>
 
-        <!-- Valentine Modal -->
-        <div
-          class="modal fade"
-          id="valentineModal"
-          tabindex="-1"
-          aria-labelledby="valentineModalLabel"
-          aria-hidden="true"
-        >
-          <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-              <div class="modal-body text-center">
-                <p class="fs-3">Will you be my Valentine? ❤</p>
-              </div>
-              <div class="modal-footer justify-content-center">
-                <button
-                  type="button"
-                  class="btn btn-danger"
-                  data-bs-dismiss="modal"
-                >
-                  No
-                </button>
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  data-bs-target="#locationModal"
-                  data-bs-toggle="modal"
-                >
-                  Yes
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+  <footer class="site-footer">
+    <div class="ornament site-footer__ornament" aria-hidden="true">
+      <span class="ornament__line"></span>
+      <svg class="ornament__heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <path d="M12 20.3S4.6 15.8 4.6 10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.4 2.9c0 5.6-7.4 10.1-7.4 10.1Z"></path>
+      </svg>
+      <span class="ornament__line"></span>
+    </div>
+    <p class="site-footer__line">Made with love for Nhaz <span class="heart-mark">♥</span></p>
+  </footer>
 
-        <!-- Location Modal -->
-        <div
-          class="modal fade"
-          id="locationModal"
-          aria-hidden="true"
-          aria-labelledby="locationModalLabel"
-          tabindex="-1"
-        >
-          <div class="modal-dialog modal-dialog-centered modal-lg">
-            <div class="modal-content">
-              <div class="modal-header">
-                <p class="modal-title fs-5" id="locationModalLabel">
-                  Yay!! Let's cherish some time together at Ilona's place! See
-                  you on the 14th, my Itik! I love you 😘
-                </p>
-              </div>
-              <div class="modal-body">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.2380452774705!2d121.15462049999998!3d14.585507199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9ed7616aa37%3A0x92c96b226aabb145!2sIlona&#39;s%20Place!5e0!3m2!1sen!2sph!4v1739001920994!5m2!1sen!2sph"
-                  width="100%"
-                  height="100%"
-                  style="border: 0"
-                  allowfullscreen=""
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                ></iframe>
-              </div>
-              <div class="modal-footer justify-content-center">
-                <button
-                  type="button"
-                  class="btn btn-primary"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                >
-                  Okay 😘
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+  <!-- The little question -->
+  <dialog class="modal" id="ask-dialog" aria-labelledby="ask-title">
+    <div class="modal__seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+        <path d="M12 20.6S3.9 15.7 3.9 9.8A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.1 3c0 5.9-8.1 10.8-8.1 10.8Z"></path>
+      </svg>
+    </div>
+    <div class="modal__card">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="m6.5 6.5 11 11"></path>
+          <path d="m17.5 6.5-11 11"></path>
+        </svg>
+      </button>
+      <p class="eyebrow">A tiny question</p>
+      <h2 class="modal__title" id="ask-title">Will you be my Valentine? ❤</h2>
+      <p class="modal__copy">Take your time. (I'm really hoping you'll say yes.)</p>
+      <div class="modal__actions">
+        <button class="button button--ghost" type="button" data-close-dialog>No</button>
+        <button class="button button--primary" id="say-yes" type="button">Yes</button>
       </div>
     </div>
+  </dialog>
 
-    <!-- Confetti Canvas -->
-    <canvas id="confetti-canvas"></canvas>
+  <!-- The happy answer -->
+  <dialog class="modal modal--date" id="yes-dialog" aria-labelledby="yes-message">
+    <div class="modal__seal modal__seal--date" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+        <path d="M12 20.6S3.9 15.7 3.9 9.8A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.1 3c0 5.9-8.1 10.8-8.1 10.8Z"></path>
+      </svg>
+    </div>
+    <div class="modal__card modal__card--date">
+      <button class="modal__close" type="button" data-close-dialog aria-label="Close">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false">
+          <path d="m6.5 6.5 11 11"></path>
+          <path d="m17.5 6.5-11 11"></path>
+        </svg>
+      </button>
+      <p class="eyebrow">It's a date</p>
+      <p class="yes-message" id="yes-message">Yay!! Let's cherish some time together at Ilona's place! See you on the 14th, my Itik! I love you 😘</p>
+      <div class="map-frame">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.2380452774705!2d121.15462049999998!3d14.585507199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9ed7616aa37%3A0x92c96b226aabb145!2sIlona's%20Place!5e0!3m2!1sen!2sph!4v1739001920994!5m2!1sen!2sph" title="Map to Ilona's Place" width="600" height="320" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <button class="button button--primary modal__okay" type="button" data-close-dialog>Okay 😘</button>
+    </div>
+    <div class="heart-burst" id="heart-burst" aria-hidden="true"></div>
+  </dialog>
 
-    <!-- Scripts -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"
-      integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy"
-      crossorigin="anonymous"
-    ></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
-      crossorigin="anonymous"
-    ></script>
-    <script src="script.js"></script>
-  </body>
+  <!-- Photo lightbox -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox__frame">
+      <div class="lightbox__stage">
+        <img class="lightbox__image" id="lightbox-image" src="https://pub-efc8f6e0d9304839b78d1d284fcd5698.r2.dev/images/IMG-12.jpg" alt="A favorite memory with Nhaz, Memory 01" width="1224" height="1530" loading="lazy" decoding="async">
+        <button class="lightbox__close" type="button" data-close-dialog aria-label="Close photo viewer">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="m6.5 6.5 11 11"></path>
+            <path d="m17.5 6.5-11 11"></path>
+          </svg>
+        </button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" type="button" aria-label="Previous photo">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m14.5 6-6 6 6 6"></path>
+          </svg>
+        </button>
+        <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" type="button" aria-label="Next photo">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m9.5 6 6 6-6 6"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox__bar">
+        <span class="lightbox__caption" id="lightbox-caption">Memory 01</span>
+        <span class="lightbox__counter" id="lightbox-counter" aria-live="polite">01 / 07</span>
+      </div>
+      <p class="lightbox__hint">
+        <span class="lightbox__hint-key">Arrow keys to browse &middot; Esc to close</span>
+        <span class="lightbox__hint-touch">Use the arrows on the photo to browse</span>
+      </p>
+    </div>
+  </dialog>
+</body>
 </html>
